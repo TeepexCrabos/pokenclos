@@ -866,9 +866,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const logout = useCallback(() => {
-    localStorage.removeItem('pk:trainer');
-    setTrainer(null);
-    setWelcomedBack(false);
+    // Ne supprime pas les données — redirige juste vers l'écran d'accueil.
+    // L'effacement complet se fait uniquement via resetGame().
+    setWelcomedBack(true);
   }, []);
 
   const dismissWelcome = useCallback(() => { setWelcomedBack(false); }, []);
