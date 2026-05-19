@@ -36,7 +36,8 @@ export default function TechPage() {
           </div>
         </div>
 
-        <div className="tech-layout">
+        {/* ── Vue desktop : graphe SVG ────────────────────────────── */}
+        <div className="tech-layout hide-mobile">
           {/* Graphe */}
           <div className="card" style={{
             padding: 0, overflow: 'hidden', position: 'relative',
@@ -175,6 +176,71 @@ export default function TechPage() {
                 : 'Débloquer'}
             </button>
           </aside>
+        </div>
+
+        {/* ── Vue mobile : liste par branche ──────────────────────── */}
+        <div className="show-mobile" style={{ flexDirection: 'column', gap: 20 }}>
+          {(['exploration', 'elevage', 'capture', 'craft'] as const).map(branch => {
+            const nodes = TECH_NODES.filter(n => n.branch === branch);
+            return (
+              <div key={branch}>
+                <div style={{
+                  display: 'flex', alignItems: 'center', gap: 8,
+                  marginBottom: 10, paddingBottom: 6,
+                  borderBottom: `2px solid ${BRANCH_COLOR[branch]}`,
+                }}>
+                  <span style={{ color: BRANCH_COLOR[branch], fontWeight: 700, fontSize: 14 }}>
+                    {BRANCH_LABEL[branch]}
+                  </span>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  {nodes.map(n => {
+                    const state = getTechState(n.id);
+                    const c = BRANCH_COLOR[n.branch];
+                    const canUnlock = state === 'avail' && techPoints >= n.cost;
+                    return (
+                      <div key={n.id} className="card" style={{
+                        padding: 14,
+                        borderLeft: `3px solid ${state === 'on' ? c : state === 'avail' ? c : 'var(--line2)'}`,
+                        opacity: state === 'lock' ? 0.55 : 1,
+                      }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
+                          <div style={{ flex: 1, minWidth: 0 }}>
+                            <div style={{ fontWeight: 700, fontSize: 14 }}>{n.label}</div>
+                            <div style={{ fontSize: 12, color: 'var(--ink2)', marginTop: 3, lineHeight: 1.5 }}>{n.description}</div>
+                            {n.requires.length > 0 && (
+                              <div style={{ fontSize: 11, color: 'var(--ink3)', marginTop: 4 }}>
+                                Requis : {n.requires.map(req => TECH_NODES.find(x => x.id === req)?.label ?? req).join(', ')}
+                              </div>
+                            )}
+                          </div>
+                          <div style={{ flexShrink: 0 }}>
+                            {state === 'on' && (
+                              <span className="pill solid" style={{ fontSize: 11 }}>✓ acquis</span>
+                            )}
+                            {state === 'avail' && (
+                              <button
+                                className="btn primary"
+                                disabled={!canUnlock}
+                                style={{ fontSize: 12, padding: '7px 11px', whiteSpace: 'nowrap' }}
+                                onClick={() => { unlockTech(n.id); playTechUnlock(); }}>
+                                {canUnlock
+                                  ? `✦ ${n.cost} pt${n.cost > 1 ? 's' : ''}`
+                                  : `Manque ${n.cost - techPoints} pt${n.cost - techPoints > 1 ? 's' : ''}`}
+                              </button>
+                            )}
+                            {state === 'lock' && (
+                              <span className="pill" style={{ fontSize: 11 }}>🔒 {n.cost} pt{n.cost > 1 ? 's' : ''}</span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </Shell>
