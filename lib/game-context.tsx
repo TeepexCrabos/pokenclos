@@ -41,6 +41,7 @@ import {
   getEffectiveIngredients, getEffectiveOutput,
 } from './data';
 import { eventBus } from './eventBus';
+import { runSaveMigrations } from './save-version';
 import type { BiomeId, ResourceId } from './quests/types';
 
 // ── Types internes au module ─────────────────────────────────────────
@@ -357,7 +358,17 @@ function xpFromSell(rarity: string): number {
 }
 
 // ── Provider ─────────────────────────────────────────────────────────
+// Migrations exécutées une seule fois avant la première lecture du localStorage.
+let _migrationsDone = false;
+function ensureMigrations() {
+  if (_migrationsDone || typeof window === 'undefined') return;
+  _migrationsDone = true;
+  runSaveMigrations();
+}
+
 export function GameProvider({ children }: { children: ReactNode }) {
+  ensureMigrations();
+
   const [trainer, setTrainer] = useState<Trainer | null>(() =>
     normalizeTrainer(loadLS<Partial<Trainer> | null>('pk:trainer', () => null))
   );
