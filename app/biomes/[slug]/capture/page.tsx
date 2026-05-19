@@ -326,7 +326,7 @@ function CaptureScreen() {
             {/* Appâts */}
             <div className="card" style={{ padding: 16 }}>
               <div className="label" style={{ marginBottom: 10 }}>Choisir un appât</div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
+              <div className="grid-3col" style={{ gap: 6 }}>
                 <button onClick={() => setBait(null)} className="card" style={{
                   padding: '8px 6px', cursor: 'pointer',
                   border: `2px solid ${bait === null ? 'var(--ink)' : 'var(--line)'}`,

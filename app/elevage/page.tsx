@@ -213,7 +213,7 @@ export default function ElevagePage() {
             <div style={{ fontSize: 14 }}>Capturez des Pokémon dans les biomes pour les élever ici.</div>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14 }}>
+          <div className="grid-4col" style={{ gap: 14 }}>
             {sortedElevageWithIdx.map(({ e, i }, displayIdx) => {
               const sp = getPokemon(e.id);
               const critical = e.faim < 0.15 || e.soif < 0.15 || e.sante < 0.35;
@@ -442,7 +442,7 @@ export default function ElevagePage() {
         {eggs.length > 0 && (
           <div style={{ marginTop: 28 }}>
             <div className="label" style={{ marginBottom: 10 }}>Incubation</div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14 }}>
+            <div className="grid-4col" style={{ gap: 14 }}>
               {eggs.map(egg => {
                 const remaining = Math.max(0, egg.hatchAt - now);
                 const created = egg.createdAt ?? egg.laidAt ?? (egg.hatchAt - HATCH_DURATION_MS);

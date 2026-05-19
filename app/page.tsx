@@ -78,7 +78,7 @@ function LoginScreen({ onLogin }: { onLogin: (p: { name: string; starter: number
           />
 
           <div className="label" style={{ margin: '22px 0 10px' }}>Choisissez votre Pokémon de départ</div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 12 }}>
+          <div className="grid-3col" style={{ gap: 12 }}>
             {choices.map(c => {
               const sel = picked === c.id;
               return (

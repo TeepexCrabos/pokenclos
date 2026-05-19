@@ -37,6 +37,7 @@ html.dark {
 html, body {
   height: 100%;
   margin: 0;
+  overflow-x: hidden;
 }
 
 body {
@@ -231,7 +232,8 @@ body {
 .app-main {
   flex: 1;
   min-height: 0;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 /* Drop toast */
@@ -342,6 +344,14 @@ body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
 }
+.grid-4col {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
 .grid-sidebar {
   display: grid;
   grid-template-columns: 1fr 280px;
@@ -349,6 +359,12 @@ body {
 .grid-capture {
   display: grid;
   grid-template-columns: 1fr 360px;
+}
+/* Craft layout: category sidebar + recipe grid */
+.grid-craft {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 18px;
 }
 
 /* Tech tree layout (separate from grid-sidebar for its own breakpoint) */
@@ -401,6 +417,7 @@ body {
 }
 @media (max-width: 860px) {
   .grid-3col { grid-template-columns: repeat(2, 1fr); }
+  .grid-4col { grid-template-columns: repeat(2, 1fr); }
   .tech-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
@@ -408,6 +425,9 @@ body {
   :root { --nav-h: calc(58px + env(safe-area-inset-bottom, 0px)); }
 
   .grid-3col { grid-template-columns: 1fr; }
+  .grid-4col { grid-template-columns: 1fr; }
+  .grid-2col { grid-template-columns: 1fr; }
+  .grid-craft { grid-template-columns: 1fr; }
   .page-pad { padding: 18px 16px; }
 
   /* Show mobile bottom nav, hide desktop nav from header */

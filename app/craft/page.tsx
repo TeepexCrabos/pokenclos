@@ -93,7 +93,7 @@ export default function CraftPage() {
           )}
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '160px 1fr', gap: 18 }}>
+        <div className="grid-craft">
           {/* Catégories */}
           <aside>
             <div className="label" style={{ marginBottom: 8 }}>Catégorie</div>
@@ -115,7 +115,7 @@ export default function CraftPage() {
           </aside>
 
           {/* Recettes */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12 }}>
+          <div className="grid-2col" style={{ gap: 12 }}>
             {filt.map(r => {
               const isBall = r.category === 'ball';
               const isLocked = r.unlockedBy ? getTechState(r.unlockedBy) !== 'on' : false;
