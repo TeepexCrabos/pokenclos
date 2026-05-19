@@ -40,7 +40,7 @@ export default function CraftPage() {
 
   return (
     <Shell>
-      <div className="page-in" style={{ padding: '30px 36px', maxWidth: 1280, margin: '0 auto' }}>
+      <div className="page-in page-pad" style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ marginBottom: 18 }}>
           <div className="label">Atelier</div>
           <h1 className="display" style={{ fontSize: 32, margin: '4px 0 2px' }}>Craft</h1>

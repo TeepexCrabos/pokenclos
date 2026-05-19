@@ -129,8 +129,8 @@ function BiomeContent() {
 
   return (
     <Shell>
-      <div style={{ padding: '24px 36px', maxWidth: 1280, margin: '0 auto' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+      <div className="page-pad" style={{ maxWidth: 1280, margin: '0 auto' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
           <Link href="/biomes" className="btn ghost" style={{ whiteSpace: 'nowrap' }}>← Biomes</Link>
           <div style={{ flex: 1 }} />
           <span className="pill">{String(gameHour).padStart(2,'0')}h00</span>

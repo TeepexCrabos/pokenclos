@@ -149,7 +149,7 @@ export default function ElevagePage() {
 
   return (
     <Shell>
-      <div className="page-in" style={{ padding: '30px 36px', maxWidth: 1280, margin: '0 auto' }}>
+      <div className="page-in page-pad" style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 18, flexWrap: 'wrap', gap: 10 }}>
           <div>
             <div className="label">Enclos</div>

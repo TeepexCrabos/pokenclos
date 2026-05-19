@@ -18,7 +18,7 @@ export default function TechPage() {
 
   return (
     <Shell>
-      <div style={{ padding: '24px 36px', maxWidth: 1280, margin: '0 auto' }}>
+      <div className="page-pad" style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 14 }}>
           <div>
             <div className="label">Recherche</div>
@@ -36,7 +36,7 @@ export default function TechPage() {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: 16 }}>
+        <div className="tech-layout">
           {/* Graphe */}
           <div className="card" style={{
             padding: 0, overflow: 'hidden', position: 'relative',

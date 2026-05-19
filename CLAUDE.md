@@ -167,6 +167,40 @@ Ne pas attendre que l'utilisateur le demande. C'est une étape systématique, co
 
 ## État d'avancement
 
+### ✅ Fait (V35 — 19 mai 2026)
+
+**Refactorisation responsive mobile**
+
+- **`app/globals.css`** :
+  - `--nav-h: 0px` ajouté dans `:root` (override en 560px via media query) — utilisé dans `calc()` pour offsetter les toasts
+  - `.page-pad` — classe utilitaire `padding: 30px 36px` → `18px 16px` sous 560px (remplace tous les paddings inline des pages)
+  - `.hide-mobile` / `.show-mobile` — utilitaires de visibilité responsive
+  - `.app-nav-mobile` — nav fixe en bas, 58px, iOS safe-area, visible uniquement ≤560px
+  - `.tech-layout` — grille `1fr 320px` qui passe en 1 col ≤860px (remplace l'inline style de tech/page.tsx)
+  - `.toast-stack` — wrapper de toasts avec `right: 32px` → `10px` sur mobile
+  - `@media (max-width: 860px)` : `.tech-layout` passe en 1 col
+  - `@media (max-width: 560px)` : active nav mobile, `.app-main` reçoit `padding-bottom` pour laisser de la place à la nav fixe
+
+- **`components/shell.tsx`** :
+  - Éléments masqués sur mobile (`className="hide-mobile"`) : pill "idle · sans combat", `<nav>` desktop, balls, tech points, contrôles audio, barre XP, texte XP
+  - Nav mobile ajoutée : `<nav className="app-nav-mobile">` — 5 items en colonne (icône + label), indicateur actif en accent, badge journal
+  - Positions des toasts corrigées : `bottom: 'calc(Xpx + var(--nav-h))'` — les toasts ne cachent plus la nav mobile
+
+- **Pages** (remplacement `padding: '30px 36px'` par classe `.page-pad`) :
+  - `app/biomes/page.tsx`
+  - `app/biomes/[slug]/page.tsx` + ajout `flexWrap: 'wrap'` sur le row de pills
+  - `app/biomes/[slug]/capture/page.tsx`
+  - `app/elevage/page.tsx`
+  - `app/craft/page.tsx`
+  - `app/tech/page.tsx` + remplacement inline grid par `.tech-layout`
+  - `app/journal/page.tsx`
+
+**Build**
+- `npm run build` ✅ — TypeScript strict, 0 erreur
+- `npm run test:run` ✅ — 106/106 tests
+
+---
+
 ### ✅ Fait (V34 — 19 mai 2026)
 
 **Nettoyage du projet + documentation**

@@ -16,7 +16,7 @@ export default function BiomesPage() {
 
   return (
     <Shell>
-      <div style={{ padding: '30px 36px', maxWidth: 1280, margin: '0 auto' }}>
+      <div className="page-pad" style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 20 }}>
           <div>
             <div className="label">Carte du monde</div>

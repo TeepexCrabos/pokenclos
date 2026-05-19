@@ -59,7 +59,23 @@
       "PowerShell(gh auth *)",
       "Bash(git --version)",
       "Bash(git init *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git config *)",
+      "Bash(git remote *)",
+      "Bash(git branch *)",
+      "Bash(git push *)",
+      "Bash(Get-Content \"C:\\\\Users\\\\ADM_F~1.CRA\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\D--PROJET-PERSO-POKEMON-pokenclos\\\\bd5cf614-cebc-4919-ac85-b1ddabaf9e40\\\\tasks\\\\bs4lyr598.output\" -Wait)",
+      "Bash(Select-String -Pattern \".\")",
+      "Bash(npx plugins *)",
+      "Bash(vercel *)",
+      "PowerShell(vercel *)",
+      "PowerShell(npm i *)",
+      "Bash(Get-Content \"C:\\\\Users\\\\ADM_F~1.CRA\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\D--PROJET-PERSO-POKEMON-pokenclos\\\\6551b879-118f-494a-b520-8aed2c3684ae\\\\tasks\\\\b8e1pjhb9.output\" -Wait)",
+      "Bash(Select-String --line-buffered \"added|error|ERR|warn|npm\")",
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(Get-ChildItem \"D:\\\\PROJET_PERSO\\\\POKEMON\\\\pokenclos\\\\public\" -Recurse | Group-Object Extension | Select-Object Name, Count, @{N='SizeMB';E={[math]::Round\\(\\($_.Group | Measure-Object Length -Sum\\).Sum/1MB,1\\)}} | Sort-Object SizeMB -Descending)",
+      "PowerShell(Get-ChildItem \"D:\\\\PROJET_PERSO\\\\POKEMON\\\\pokenclos\\\\public\\\\music\" | Select-Object Name, @{N='SizeMB';E={[math]::Round\\($_.Length/1MB,2\\)}} | Sort-Object SizeMB -Descending | Out-String)"
     ]
   }
 }

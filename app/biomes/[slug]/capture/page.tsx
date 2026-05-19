@@ -135,7 +135,7 @@ function CaptureScreen() {
 
   return (
     <Shell>
-      <div style={{ padding: '24px 36px', maxWidth: 1280, margin: '0 auto' }}>
+      <div className="page-pad" style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div className="page-in" style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
           <Link href={`/biomes/${b.id}`} className="btn ghost" style={{ whiteSpace: 'nowrap' }}>← {b.label}</Link>
         </div>

@@ -277,11 +277,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
             fontWeight: 700, fontFamily: 'var(--font-display)',
           }}>P</div>
           <div className="display" style={{ fontSize: 16 }}>Pokénclos</div>
-          <span className="pill" style={{ marginLeft: 6 }}>idle · sans combat</span>
+          {/* Hidden on mobile — too cramped */}
+          <span className="pill hide-mobile" style={{ marginLeft: 6 }}>idle · sans combat</span>
         </div>
 
-        {/* Nav */}
-        <nav style={{ marginLeft: 24, display: 'flex', gap: 2 }}>
+        {/* Nav desktop (hidden on mobile — replaced by bottom bar) */}
+        <nav className="hide-mobile" style={{ marginLeft: 24, display: 'flex', gap: 2 }}>
           {NAV.map(n => {
             const active = pathname.startsWith(n.href);
             const badge = n.href === '/journal' ? journalPending : 0;
@@ -311,14 +312,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
         {/* Stats */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--ink2)', fontSize: 13 }}>
-          {/* Pokédex icon */}
+          {/* Pokédex count — visible on all sizes */}
           <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
             <PokedexIcon size={20} />
             <b className="tab-num" style={{ color: 'var(--ink)' }}>{dexCount}</b>
-            <span style={{ color: 'var(--ink3)' }}>/151</span>
+            <span className="hide-mobile" style={{ color: 'var(--ink3)' }}>/151</span>
           </span>
-          {/* Balls : toutes les 6 types */}
-          <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+          {/* Balls — hidden on mobile */}
+          <span className="hide-mobile" style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
             {inventory.balls.map(b => (
               <span key={b.id} style={{ display: 'flex', alignItems: 'center', gap: 2, opacity: b.count === 0 ? 0.3 : 1, transition: 'opacity .2s' }}>
                 <BallIcon color={b.color} size={14} />
@@ -326,14 +327,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
               </span>
             ))}
           </span>
-          {/* Tech points */}
-          <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+          {/* Tech points — hidden on mobile */}
+          <span className="hide-mobile" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
             <span>✦</span>
             <b className="tab-num" style={{ color: 'var(--ink)' }}>{techPoints}</b>
             <span style={{ color: 'var(--ink3)' }}>pts</span>
           </span>
-          {/* Contrôles audio */}
-          <span style={{ display: 'flex', gap: 4 }}>
+          {/* Contrôles audio — hidden on mobile */}
+          <span className="hide-mobile" style={{ display: 'flex', gap: 4 }}>
             <button
               className="btn ghost"
               onClick={handleToggleMusic}
@@ -360,14 +361,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <div>
             <div style={{ fontSize: 13, fontWeight: 600, lineHeight: 1 }}>{trainer.name}</div>
             <div style={{ fontSize: 11, color: 'var(--ink3)' }}>Niv. {trainer.level} · Dresseur</div>
-            <div style={{ height: 3, background: 'var(--line2)', borderRadius: 4, marginTop: 3, width: 72, overflow: 'hidden' }}>
+            {/* XP bar & text — hidden on mobile */}
+            <div className="hide-mobile" style={{ height: 3, background: 'var(--line2)', borderRadius: 4, marginTop: 3, width: 72, overflow: 'hidden' }}>
               <div style={{
                 height: '100%', borderRadius: 4, background: 'var(--accent)',
                 width: `${Math.min(100, Math.round((trainer.xp / xpToNextLevel(trainer.level)) * 100))}%`,
                 transition: 'width .4s',
               }} />
             </div>
-            <div style={{ fontSize: 10, color: 'var(--ink3)', marginTop: 2 }}>
+            <div className="hide-mobile" style={{ fontSize: 10, color: 'var(--ink3)', marginTop: 2 }}>
               {xpToNextLevel(trainer.level) - trainer.xp} XP → niv. {trainer.level + 1}
             </div>
           </div>
@@ -380,9 +382,39 @@ export function Shell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
+      {/* Mobile bottom navigation bar */}
+      <nav className="app-nav-mobile" aria-label="Navigation">
+        {NAV.map(n => {
+          const active = pathname.startsWith(n.href);
+          const badge = n.href === '/journal' ? journalPending : 0;
+          return (
+            <Link key={n.href} href={n.href} style={{
+              display: 'flex', flexDirection: 'column', alignItems: 'center',
+              justifyContent: 'center', flex: 1, gap: 2, paddingTop: 6,
+              color: active ? 'var(--accent)' : 'var(--ink3)',
+              textDecoration: 'none', position: 'relative',
+              fontSize: 10, fontWeight: active ? 600 : 500,
+              borderTop: `2px solid ${active ? 'var(--accent)' : 'transparent'}`,
+            }}>
+              <span style={{ fontSize: 20, lineHeight: 1 }}>{n.icon}</span>
+              <span>{n.label}</span>
+              {badge > 0 && (
+                <span style={{
+                  position: 'absolute', top: 3, left: '50%', marginLeft: 4,
+                  minWidth: 14, height: 14, borderRadius: 7, padding: '0 3px',
+                  background: 'var(--accent)', color: '#fff',
+                  fontSize: 9, fontWeight: 700,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                }}>{badge}</span>
+              )}
+            </Link>
+          );
+        })}
+      </nav>
+
       {levelUpMsg && (
         <div className="fadein" style={{
-          position: 'fixed', bottom: 32, right: 32, zIndex: 999,
+          position: 'fixed', bottom: 'calc(32px + var(--nav-h))', right: 32, zIndex: 999,
           background: 'var(--accent)', color: '#fff',
           padding: '12px 20px', borderRadius: 14,
           fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700,
@@ -435,10 +467,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
       {/* Notification toasts (quête/succès prêts) */}
       {notifToasts.length > 0 && (
-        <div style={{
-          position: 'fixed', bottom: levelUpMsg ? 152 : 88, right: 32,
-          zIndex: 997, display: 'flex', flexDirection: 'column-reverse', gap: 6,
-          pointerEvents: 'none',
+        <div className="toast-stack" style={{
+          bottom: levelUpMsg ? 'calc(152px + var(--nav-h))' : 'calc(88px + var(--nav-h))',
+          zIndex: 997,
         }}>
           {notifToasts.map(t => (
             <div key={t.id} className="toast-show" style={{
@@ -476,10 +507,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
       {/* Resource drop toasts */}
       {dropToasts.filter(t => Date.now() < t.expiresAt).length > 0 && (
-        <div style={{
-          position: 'fixed', bottom: levelUpMsg ? 96 : 32, right: 32,
-          zIndex: 998, display: 'flex', flexDirection: 'column-reverse', gap: 6,
-          pointerEvents: 'none',
+        <div className="toast-stack" style={{
+          bottom: levelUpMsg ? 'calc(96px + var(--nav-h))' : 'calc(32px + var(--nav-h))',
+          zIndex: 998,
         }}>
           {dropToasts.filter(t => Date.now() < t.expiresAt).map(t => (
             <div key={t.id} className="toast-show" style={{

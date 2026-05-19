@@ -311,7 +311,7 @@ export default function JournalPage() {
 
   return (
     <Shell>
-      <div className="page-in" style={{ padding: '30px 36px', maxWidth: 1100, margin: '0 auto' }}>
+      <div className="page-in page-pad" style={{ maxWidth: 1100, margin: '0 auto' }}>
 
         {/* Header */}
         <div style={{ marginBottom: 20 }}>
