@@ -27,11 +27,7 @@ export default function Home() {
         trainer={trainer}
         dailyReward={dailyRewardInfo}
         onResume={() => { dismissDailyReward(); dismissWelcome(); router.push('/biomes'); }}
-        onReset={() => {
-          if (window.confirm('Recommencer une nouvelle aventure ? Toutes tes données seront effacées.')) {
-            resetGame();
-          }
-        }}
+        onReset={() => resetGame()}
       />
     );
   }
@@ -133,6 +129,7 @@ function WelcomeBack({
   onResume: () => void;
   onReset: () => void;
 }) {
+  const [confirmReset, setConfirmReset] = useState(false);
   const sp = getPokemon(trainer.starter);
   return (
     <div style={{
@@ -168,12 +165,32 @@ function WelcomeBack({
           </div>
         )}
 
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 18 }}>
-          <button className="btn primary" onClick={onResume} style={{ padding: '12px 22px', whiteSpace: 'nowrap' }}>
-            Reprendre →
-          </button>
-          <button className="btn ghost" onClick={onReset}>Recommencer</button>
-        </div>
+        {!confirmReset ? (
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 18 }}>
+            <button className="btn primary" onClick={onResume} style={{ padding: '12px 22px', whiteSpace: 'nowrap' }}>
+              Reprendre →
+            </button>
+            <button className="btn ghost" onClick={() => setConfirmReset(true)}>Recommencer</button>
+          </div>
+        ) : (
+          <div style={{
+            marginTop: 18, padding: '16px 20px', borderRadius: 12,
+            background: 'rgba(196,90,74,.08)', border: '1px solid rgba(196,90,74,.3)',
+          }}>
+            <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--red)', marginBottom: 6 }}>
+              ⚠️ Toutes tes données seront effacées
+            </div>
+            <p style={{ color: 'var(--ink2)', fontSize: 13, margin: '0 0 14px' }}>
+              Pokémon, ressources, technologies, progression — tout sera remis à zéro. Cette action est irréversible.
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: 8 }}>
+              <button className="btn ghost" onClick={() => setConfirmReset(false)}>Annuler</button>
+              <button className="btn" style={{ background: 'var(--red)', color: '#fff' }} onClick={onReset}>
+                Oui, tout effacer
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

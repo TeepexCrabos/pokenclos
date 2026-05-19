@@ -98,6 +98,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     return () => ch.close();
   }, []);
 
+  const [confirmLogout, setConfirmLogout] = useState(false);
   const [levelUpMsg, setLevelUpMsg] = useState<string | null>(null);
   const prevLevel = useRef<number | undefined>(undefined);
   const prevToastLen = useRef(dropToasts.length);
@@ -230,7 +231,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
   );
 
   function handleLogout() {
-    if (!window.confirm('Se déconnecter ? Ta progression est sauvegardée et rechargée à la prochaine connexion.')) return;
+    setConfirmLogout(true);
+  }
+
+  function doLogout() {
+    setConfirmLogout(false);
     logout();
     router.push('/');
   }
@@ -445,6 +450,27 @@ export function Shell({ children }: { children: React.ReactNode }) {
               {t.text}
             </div>
           ))}
+        </div>
+      )}
+
+      {/* Modal de confirmation déconnexion */}
+      {confirmLogout && (
+        <div style={{
+          position: 'fixed', inset: 0, zIndex: 20000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          background: 'rgba(28,26,22,0.45)', backdropFilter: 'blur(4px)',
+        }}>
+          <div className="card fadein" style={{ padding: 28, width: 'min(380px, 90vw)', textAlign: 'center' }}>
+            <div style={{ fontSize: 28, marginBottom: 10 }}>↩</div>
+            <div className="display" style={{ fontSize: 18, marginBottom: 8 }}>Se déconnecter ?</div>
+            <p style={{ color: 'var(--ink2)', fontSize: 14, margin: '0 0 20px' }}>
+              Ta progression est sauvegardée. Tu pourras reprendre ta partie à la prochaine connexion.
+            </p>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+              <button className="btn ghost" onClick={() => setConfirmLogout(false)}>Annuler</button>
+              <button className="btn accent" onClick={doLogout}>Se déconnecter</button>
+            </div>
+          </div>
         </div>
       )}
 
